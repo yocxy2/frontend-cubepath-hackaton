@@ -1,0 +1,102 @@
+<div
+  class="flex flex-col h-full overflow-hidden rounded-xl bg-surface border border-border shadow-lg"
+>
+  <div
+    class="p-4 border-b border-border bg-gradient-to-r from-surface to-background flex justify-between items-center shrink-0"
+  >
+    <h2 class="font-semibold flex items-center gap-2 text-lg">
+      <i class="pi pi-ticket text-primary"></i> Active Tickets
+    </h2>
+  </div>
+  <div class="flex-1 min-h-0 overflow-y-auto w-full custom-scrollbar">
+    <p-table
+      [value]="tickets()"
+      styleClass="p-datatable-sm"
+      [tableStyle]="{ 'min-width': '40rem' }"
+      [paginator]="true"
+      [rows]="6"
+    >
+      <ng-template pTemplate="header">
+        <tr>
+          <th>Title</th>
+          <th *ngIf="authService.currentUser()?.role === 'admin'">User</th>
+          <th>Type</th>
+          <th>Priority</th>
+          <th>Status</th>
+          <th>Age</th>
+          <th style="width: 5rem"></th>
+        </tr>
+      </ng-template>
+      <ng-template pTemplate="body" let-ticket>
+        <tr class="cursor-pointer hover:bg-background/80 transition-colors">
+          <td class="font-medium max-w-xs" title="{{ ticket.title }}">
+            {{ ticket.title }}
+            <span class="block text-xs text-textMuted">{{
+              ticket.description
+            }}</span>
+          </td>
+          <td *ngIf="authService.currentUser()?.role === 'admin'">
+            <div class="flex flex-col">
+              <span class="text-sm font-medium">{{
+                ticket.assignee?.name || "System / Auto"
+              }}</span>
+              <span
+                class="text-xs text-textMuted"
+                *ngIf="ticket.assignee?.email"
+                >{{ ticket.assignee.email }}</span
+              >
+            </div>
+          </td>
+          <td>
+            <p-tag
+              [value]="ticket.type"
+              severity="secondary"
+              class="capitalize"
+            ></p-tag>
+          </td>
+          <td>
+            <p-tag
+              [value]="ticket.priority | uppercase"
+              [severity]="getSeverity(ticket.priority)"
+            ></p-tag>
+          </td>
+          <td>
+            <span class="flex items-center gap-2"
+              ><i
+                class="pi pi-circle-fill text-[8px]"
+                [ngClass]="'text-' + getStatusSeverity(ticket.status)"
+              ></i>
+              {{ ticket.status | uppercase }}</span
+            >
+          </td>
+          <td class="text-xs text-textMuted">
+            {{ ticket.createdAt | date: "HH:mm:ss" }}
+          </td>
+          <td>
+            <div class="flex gap-1">
+              <p-button
+                icon="pi pi-history"
+                [rounded]="true"
+                [text]="true"
+                severity="secondary"
+                title="View Traceability Logs"
+                (onClick)="filterLogs(ticket); $event.stopPropagation()"
+                [ngClass]="{
+                  'bg-primary/20': dataStore.logFilterTicketId() === ticket._id,
+                }"
+              ></p-button>
+              <p-button
+                icon="pi pi-search"
+                [rounded]="true"
+                [text]="true"
+                severity="info"
+                title="View Details"
+                (onClick)="openTicket(ticket)"
+              ></p-button>
+            </div>
+          </td>
+        </tr>
+      </ng-template>
+    </p-table>
+  </div>
+</div>

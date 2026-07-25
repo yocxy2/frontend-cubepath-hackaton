@@ -1,0 +1,58 @@
+<div class="h-screen w-full flex items-center justify-center bg-background">
+  <div
+    class="w-full max-w-md p-8 rounded-lg bg-surface border border-border shadow-xl"
+  >
+    <h2 class="text-2xl font-bold text-text mb-6 text-center">Register</h2>
+
+    <form
+      [formGroup]="registerForm"
+      (ngSubmit)="onSubmit()"
+      class="flex flex-col gap-4"
+    >
+      <div>
+        <label class="block text-text-muted mb-1 text-sm">Name</label>
+        <input
+          type="text"
+          formControlName="name"
+          class="w-full bg-background border border-border rounded p-2 text-text focus:border-primary focus:outline-none"
+          placeholder="Enter your name"
+        />
+      </div>
+
+      <div>
+        <label class="block text-text-muted mb-1 text-sm">Email</label>
+        <input
+          type="email"
+          formControlName="email"
+          class="w-full bg-background border border-border rounded p-2 text-text focus:border-primary focus:outline-none"
+          placeholder="Enter your email"
+        />
+      </div>
+
+      <div>
+        <label class="block text-text-muted mb-1 text-sm">Password</label>
+        <input
+          type="password"
+          formControlName="password"
+          class="w-full bg-background border border-border rounded p-2 text-text focus:border-primary focus:outline-none"
+          placeholder="Enter a strong password"
+        />
+      </div>
+
+      <button
+        type="submit"
+        [disabled]="!registerForm.valid"
+        class="w-full mt-4 bg-primary text-white py-2 rounded hover:bg-opacity-90 disabled:opacity-50 transition-colors"
+      >
+        Sign Up
+      </button>
+
+      <div class="mt-4 text-center text-sm text-text-muted">
+        Already have an account?
+        <a routerLink="/login" class="text-primary hover:underline"
+          >Login here</a
+        >
+      </div>
+    </form>
+  </div>
+</div>

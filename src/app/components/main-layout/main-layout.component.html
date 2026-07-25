@@ -1,0 +1,14 @@
+<div class="h-full flex flex-col min-h-0 overflow-hidden">
+  <!-- Top Navigation Bar -->
+  <app-top-nav class="shrink-0"></app-top-nav>
+
+  <!-- Router outlet for dashboard, users-panel, etc -->
+  <div class="flex-1 min-h-0 overflow-hidden flex flex-col">
+    <router-outlet></router-outlet>
+  </div>
+
+  <!-- Ticket AI Assistant Modal -->
+  <app-ticket-dialog></app-ticket-dialog>
+
+  <p-confirmDialog></p-confirmDialog>
+</div>

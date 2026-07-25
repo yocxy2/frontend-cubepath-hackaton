@@ -1,0 +1,75 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-background text-text m-0 p-0 font-sans;
+  }
+}
+
+/* Custom PrimeNG Dark overrides */
+.p-card {
+  @apply bg-surface text-text border border-border rounded-lg shadow-lg;
+}
+
+.p-datatable .p-datatable-header,
+.p-datatable .p-datatable-thead > tr > th {
+  @apply bg-surface text-text border-b border-border;
+}
+.p-datatable .p-datatable-tbody > tr {
+  @apply bg-background text-text border-b border-border;
+}
+.p-datatable .p-datatable-tbody > tr:hover {
+  @apply bg-surface;
+}
+
+.p-dialog {
+  @apply bg-surface text-text border border-border;
+}
+.p-dialog .p-dialog-header {
+  @apply bg-surface text-text border-b border-border;
+}
+.p-dialog .p-dialog-content {
+  @apply bg-surface text-text;
+}
+
+.p-timeline-event-content {
+  @apply text-textMuted;
+}
+
+router-outlet + * {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+.p-dialog-footer {
+  gap: 12px;
+  display: flex;
+  flex-direction: row;
+  justify-content: flex-end;
+}
+
+.p-dialog .p-dialog-content {
+  padding-top: 24px;
+}
+
+.p-dialog .p-confirm-dialog-accept {
+  span.p-button-label {
+    background-color: theme("colors.red.500");
+    padding: 8px 16px;
+  }
+}
+
+/* PrimeNG TabView overrides */
+.p-tabview .p-tabview-nav .p-tabview-nav-link {
+  @apply text-textMuted px-3 py-2 rounded-md transition-colors;
+}
+.p-tabview .p-tabview-nav .p-tabview-nav-link:hover {
+  @apply text-text;
+}
+.p-tabview .p-tabview-nav li.p-highlight .p-tabview-nav-link {
+  @apply bg-primary/20 text-primary;
+}

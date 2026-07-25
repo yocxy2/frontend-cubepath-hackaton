@@ -1,0 +1,15 @@
+<div class="flex-1 p-6 flex flex-col xl:flex-row gap-6 h-full min-h-0 overflow-hidden">
+  <!-- Left Side: Incoming Triggers (Top) & Tickets (Bottom) -->
+  <div class="flex-[2] flex flex-col items-between justify-between gap-6 overflow-hidden min-w-0">
+    <!-- Top Half: Incoming Triggers -->
+    <app-events-panel class="shrink-0"></app-events-panel>
+
+    <!-- Bottom Half: Orchestrated Tickets -->
+    <app-tickets-panel class="flex-1 min-h-0 overflow-hidden"></app-tickets-panel>
+  </div>
+
+  <!-- Right Side: Operations Log -->
+  <div class="w-full xl:w-[450px] flex flex-col shrink-0 min-h-0 overflow-hidden">
+    <app-logs-panel class="h-full"></app-logs-panel>
+  </div>
+</div>

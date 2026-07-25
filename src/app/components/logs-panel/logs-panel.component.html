@@ -1,0 +1,56 @@
+<div class="h-full flex flex-col overflow-hidden bg-surface rounded-xl border border-border">
+  <div class="p-4 border-b border-border flex items-center justify-between">
+    <h2 class="font-semibold flex items-center gap-2">
+      <i class="pi pi-history text-success"></i> Operations Log
+    </h2>
+    <button
+      *ngIf="dataStore.logFilterTicketId() || dataStore.logFilterCorrelationId()"
+      (click)="clearFilter()"
+      class="text-xs text-primary hover:text-opacity-80 flex items-center gap-1 bg-primary/10 px-2 py-1 rounded"
+    >
+      <i class="pi pi-times text-[10px]"></i> Clear Filter
+    </button>
+  </div>
+  <div class="flex-1 overflow-y-auto p-4 custom-scrollbar bg-background/50">
+    <p-timeline [value]="logs()" styleClass="w-full custom-timeline align-left">
+      <ng-template pTemplate="marker" let-log>
+        <span
+          class="flex w-6 h-6 items-center justify-center bg-surface rounded-full border border-border z-10 shadow-sm"
+        >
+          <i
+            class="pi text-xs"
+            [ngClass]="{
+              'pi-bolt text-warning': log.entityType === 'Event',
+              'pi-ticket text-primary': log.entityType === 'Ticket',
+              'pi-send text-success': log.entityType === 'Notification',
+              'pi-microchip-ai text-info': !log.entityType,
+            }"
+          ></i>
+        </span>
+      </ng-template>
+      <ng-template pTemplate="content" let-log>
+        <div class="mb-4 ml-2">
+          <div class="flex items-center gap-2 mb-1">
+            <span class="text-xs font-bold font-mono text-primary">{{
+              log.action
+            }}</span>
+            <span
+              class="text-[9px] text-textMuted font-mono bg-surface px-1.5 py-0.5 rounded border border-border"
+            >
+              {{ log.createdAt | date: "HH:mm:ss" }}
+            </span>
+            <span
+              class="text-[10px] text-textMuted font-normal ml-auto"
+              *ngIf="
+                authService.currentUser()?.role === 'admin' && log.assignee?.name
+              "
+            >
+              {{ log.assignee.name }}
+            </span>
+          </div>
+          <p class="text-sm text-textMuted leading-tight">{{ log.message }}</p>
+        </div>
+      </ng-template>
+    </p-timeline>
+  </div>
+</div>
